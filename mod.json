@@ -1,0 +1,18 @@
+{
+  "id": "CryptMoreSleeve",
+  "name": "Crypt Sleeve Compat",
+  "display_name": "Crypt Sleeve Compat",
+  "author": ["pawPatoes"],
+  "description": "Gives special effects when equipping the matching back for each Card Sleeve",
+  "prefix": "cry_css",
+  "version": "1.0.0",
+  "priority": 120,
+  "main_file": "cryccs.lua",
+  "badge_colour": "708B91",
+  "badge_text_colour": "FFFFFF",
+  "dependencies": [
+    "Steamodded (>=26.1002.0)",
+    "Cryptid",
+    "CardSleeves"
+  ]
+}
