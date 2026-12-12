@@ -5,6 +5,12 @@ SMODS.Atlas({
     py = 34,
 })
 local mod_path = SMODS.current_mod.path
+if not CryptidXCardsleeves then -- if it works it works
+    CryptidXCardsleeves = {}
+end
+CryptidXCardsleeves.is_alt_sleeve = function(sleeve, back)
+    return Cryptid.safe_get(G, "GAME", "selected_sleeve") == sleeve and Cryptid.safe_get(G, "GAME", "selected_back", "effect", "center", "key") == back
+end
 -- u find ts in all my mods
 local function load_items(dir)
     local full_dir = mod_path .. dir

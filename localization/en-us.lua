@@ -59,7 +59,8 @@ return {
                 text = {
                     "CCD Cards can also",
                     "be {C:attention}Purchased{} from {C:attention}Shop{}",
-                    "Start run with {C:attention,T:v_magic_trick}Magic Trick{} voucher"
+                    "Start run with {C:attention,T:v_magic_trick}Magic Trick{} voucher",
+                    "{C:inactive}(This replaces all playing cards with CCD)"
                 },
             },
             sleeve_cry_conveyor_sleeve_alt = {
@@ -115,7 +116,9 @@ return {
             sleeve_cry_wormhole_sleeve_alt = {
                 name = "Wormhole Sleeve",
                 text = {
-                    ""
+                    "{C:cry_exotic}Gateway{} doesn't destroy",
+                    "{C:red}Rare{} or higher rarity {C:attention}Jokers{}",
+                    "Increase chance of {C:cry_exotic}Gateway{}"
                 },
             },
         },
