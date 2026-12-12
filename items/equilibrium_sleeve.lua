@@ -1,30 +1,43 @@
-local orig_set_cost = Card.set_cost
-function Card:set_cost(...)
-    orig_set_cost(self, ...)
-    if Cryptid.safe_get(G, "GAME", "modifiers", "cry_css_random_cost") and self.cost and self.cost > 0 then
-        local mult = 0.1 + pseudorandom("sleeve_cry_equilibrium_sleeve") * 3.4
-        self.cost = math.max(1, math.floor(self.cost * mult + 0.5))
-        self.sell_cost = math.max(1, math.floor(self.cost / 2)) + (self.ability.extra_value or 0)
-    end
-end
+local orig = CardSleeves.Sleeve.obj_table["sleeve_cry_equilibrium_sleeve"]
 local orig_apply = CardSleeves.Sleeve.obj_table["sleeve_cry_equilibrium_sleeve"].apply
+orig.config.extra = { num = 1, denom = 3 }
 CardSleeves.Sleeve:take_ownership("sleeve_cry_equilibrium_sleeve", {
     loc_vars = function(self)
-            local key, vars
-            if self.get_current_deck_key() == "b_cry_equilibrium" then
-                key = self.key .. "_alt"
-                vars = {}
-            else
-                key = self.key
-                vars = {}
-            end
-            return { key = key, vars = vars }
-        end,
-        apply = function(self)
-            if self.get_current_deck_key() ~= "b_cry_equilibrium" then
-                return orig_apply(self)
-            else
-                G.GAME.modifiers.cry_css_random_cost = true
-            end
-        end,
+        local key, vars
+        if self.get_current_deck_key() == "b_cry_equilibrium" then
+            key = self.key .. "_alt"
+            vars = {
+                self.config.extra.num,
+                self.config.extra.denom,
+            }
+        else
+            key = self.key
+            vars = {}
+        end
+        return { key = key, vars = vars }
+    end,
+    apply = function(self)
+        if self.get_current_deck_key() ~= "b_cry_equilibrium" then
+            return orig_apply(self)
+        end
+        G.GAME.modifiers.cry_fix_prob = true
+        G.GAME.banned_keys["j_oops"] = true
+    end,
+    attributes = { "shop", "voucher", "mod_chance" },
+    calculate = function(self, sleeve, context)
+        if self.get_current_deck_key() ~= "b_cry_equilibrium" then return end
+        if context.fix_probability then
+            return {
+                numerator = sleeve.config.extra.num or 1,
+                denominator = sleeve.config.extra.denom or 3,
+            }
+        end
+    end,
 }, false)
+local orig_get_prob_vars = SMODS.get_probability_vars
+function SMODS.get_probability_vars(...)
+    if Cryptid.safe_get(G, "GAME", "modifiers", "cry_fix_prob") then
+        return 1, 3
+    end
+    return orig_get_prob_vars(...)
+end

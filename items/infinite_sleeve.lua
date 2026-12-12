@@ -20,9 +20,9 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_infinite_sleeve", {
         else
             G.GAME.sunlevel = (G.GAME.sunlevel or 1) + self.config.asc_level
             G.GAME.sunnumber = G.GAME.sunnumber or { modest = 0, not_modest = 0 }
-            G.GAME.sunnumber.modest = G.GAME.sunnumber.modest + 0.1
-            G.GAME.sunnumber.not_modest = G.GAME.sunnumber.not_modest + 0.05
-            -- bro aint no way we gotta do all this bro cryptid add a function pweaaaaaaaaaaaaase :3
+            G.GAME.sunnumber.modest = G.GAME.sunnumber.modest + 0.1 * self.config.asc_level
+            G.GAME.sunnumber.not_modest = G.GAME.sunnumber.not_modest + 0.05 * self.config.asc_level
+            -- bro aint no way we gotta do all this bro cryptid add a function with no card obj pweaaaaaaaaaaaaase :3
         end
     end,
     -- trigger_effect = function(self, args) end, idk why cryptid does this
