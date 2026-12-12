@@ -57,7 +57,9 @@ return {
             sleeve_cry_ccd_sleeve_alt = {
                 name = "CCD Sleeve",
                 text = {
-                    ""
+                    "CCD Cards can also",
+                    "be {C:attention}Purchased{} from {C:attention}Shop{}",
+                    "Start run with {C:attention,T:v_magic_trick}Magic Trick{} voucher"
                 },
             },
             sleeve_cry_conveyor_sleeve_alt = {
@@ -93,7 +95,9 @@ return {
             sleeve_cry_misprint_sleeve_alt = {
                 name = "Misprinted Sleeve",
                 text = {
-                    ""
+                    "Randomize almost every value",
+                    "thats inside of {C:attention}G.GAME{}",
+                    "{C:inactive,s:0.8}(For non-coders: G.GAME holds #1# in current run)"
                 },
             },
             sleeve_cry_redeemed_sleeve_alt = {

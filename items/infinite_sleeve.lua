@@ -1,5 +1,5 @@
 local orig_apply = CardSleeves.Sleeve.obj_table["sleeve_cry_infinite_sleeve"].apply
-CardSleeves.Sleeve.obj_table["sleeve_cry_infinite_sleeve"].config.asc_level = 1
+CardSleeves.Sleeve.obj_table["sleeve_cry_infinite_sleeve"].config.asc_level = 2
 CardSleeves.Sleeve:take_ownership("sleeve_cry_infinite_sleeve", {
     loc_vars = function(self)
         local key, vars
