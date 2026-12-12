@@ -1,7 +1,7 @@
 {
-  "id": "CryptMoreSleeve",
-  "name": "Crypt Sleeve Compat",
-  "display_name": "Crypt Sleeve Compat",
+  "id": "CryXCardSleeves",
+  "name": "CryXCardSleeves",
+  "display_name": "CryXCardSleeves",
   "author": ["pawPatoes"],
   "description": "Gives special effects when equipping the matching back for each Card Sleeve",
   "prefix": "cry_css",

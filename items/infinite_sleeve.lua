@@ -25,6 +25,6 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_infinite_sleeve", {
             -- bro aint no way we gotta do all this bro cryptid add a function pweaaaaaaaaaaaaase :3
         end
     end,
-    trigger_effect = function(self, args) end, -- idk cryptid does this
+    -- trigger_effect = function(self, args) end, idk why cryptid does this
     attributes = { "hand_size", "play_limit", "discard_limit", "asc_power" },
 }, false)
