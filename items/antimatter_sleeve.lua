@@ -135,6 +135,47 @@ if G.E_MANAGER then
     }))
 end
 
+local cached_game, cached_is_alt, cached_calcs, cached_triggers
+local function get_active_lists(is_alt)
+    if cached_game == G.GAME and cached_is_alt == is_alt and cached_calcs then
+        return cached_calcs, cached_triggers
+    end
+    cached_game = G.GAME
+    cached_is_alt = is_alt
+    cached_calcs = {}
+    cached_triggers = {}
+    for k, s in pairs(CardSleeves.Sleeve.obj_table) do
+        if is_selected_sleeve(k, s) then
+            if has_custom_antimatter(s) then
+                local cfn = get_custom_antimatter_fn(s, "calculate", is_alt)
+                if cfn then
+                    cached_calcs[#cached_calcs + 1] = { fn = cfn, arg = s, pass_alt = true }
+                end
+                local tfn = get_custom_antimatter_fn(s, "trigger_effect", is_alt)
+                if tfn then
+                    cached_triggers[#cached_triggers + 1] = { fn = tfn, arg = s, pass_alt = true }
+                end
+            elseif HARDCODED[k] then
+                local entry = is_alt and HARDCODED[k].alt or HARDCODED[k].normal
+                if entry and entry.calculate then
+                    cached_calcs[#cached_calcs + 1] = { fn = entry.calculate, use_self = true }
+                end
+                if entry and entry.trigger_effect then
+                    cached_triggers[#cached_triggers + 1] = { fn = entry.trigger_effect, use_self = true }
+                end
+            else
+                if s.calculate then
+                    cached_calcs[#cached_calcs + 1] = { fn = s.calculate, arg = s }
+                end
+                if s.trigger_effect then
+                    cached_triggers[#cached_triggers + 1] = { fn = s.trigger_effect, arg = s }
+                end
+            end
+        end
+    end
+    return cached_calcs, cached_triggers
+end
+
 CardSleeves.Sleeve:take_ownership("sleeve_cry_antimatter_sleeve", {
     -- yo WHAT am i doing
     loc_vars = function(self, info_queue, center)
@@ -183,66 +224,56 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_antimatter_sleeve", {
     end,
     calculate = function(self, sleeve, context)
         local is_alt = self.get_current_deck_key() == "b_cry_antimatter"
-            or Cryptid.safe_get(G, "GAME", "selected_back", "effect", "center", "key") == "b_cry_antimatter"
+            or (G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect and G.GAME.selected_back.effect.center.key == "b_cry_antimatter")
+        local calcs = get_active_lists(is_alt)
         local effects = {}
         local final_chips, final_mult
-        for k, s in pairs(CardSleeves.Sleeve.obj_table) do
-            if is_selected_sleeve(k, s) then
-                local ok, res, res2
-                if has_custom_antimatter(s) then
-                    local fn = get_custom_antimatter_fn(s, "calculate", is_alt)
-                    if fn then
-                        ok, res, res2 = pcall(fn, s, context, is_alt)
-                    end
-                elseif HARDCODED[k] then
-                    local entry = is_alt and HARDCODED[k].alt or HARDCODED[k].normal
-                    if entry and entry.calculate then
-                        ok, res, res2 = pcall(entry.calculate, self, context)
-                    end
-                elseif s.calculate then
-                    ok, res, res2 = pcall(s.calculate, s, s, context)
-                end
-                if ok then
-                    if context.context == "final_scoring_step" and (res ~= nil or res2 ~= nil) then
-                        context.chips = res or context.chips
-                        context.mult = res2 or context.mult
-                        final_chips, final_mult = context.chips, context.mult
-                    elseif type(res) == "table" then
-                        effects[#effects + 1] = res
-                    end
+        for i = 1, #calcs do
+            local item = calcs[i]
+            local ok, res, res2
+            if item.pass_alt then
+                ok, res, res2 = pcall(item.fn, item.arg, context, is_alt)
+            elseif item.use_self then
+                ok, res, res2 = pcall(item.fn, self, context)
+            else
+                ok, res, res2 = pcall(item.fn, item.arg, item.arg, context)
+            end
+            if ok then
+                if context.context == "final_scoring_step" and (res ~= nil or res2 ~= nil) then
+                    context.chips = res or context.chips
+                    context.mult = res2 or context.mult
+                    final_chips, final_mult = context.chips, context.mult
+                elseif type(res) == "table" then
+                    effects[#effects + 1] = res
                 end
             end
         end
         if final_chips ~= nil or final_mult ~= nil then
             return final_chips, final_mult
         end
-        if #effects > 0 then
+        if #effects == 1 then
+            return effects[1]
+        elseif #effects > 1 then
             return safe_pcall(SMODS.merge_effects, effects) -- https://www.youtube.com/watch?v=0Tu0i9dDkwQ
         end
     end,
     trigger_effect = function(self, args)
         local is_alt = self.get_current_deck_key() == "b_cry_antimatter"
-            or Cryptid.safe_get(G, "GAME", "selected_back", "effect", "center", "key") == "b_cry_antimatter"
-        for k, s in pairs(CardSleeves.Sleeve.obj_table) do
-            if is_selected_sleeve(k, s) then
-                local ok, c, m
-                if has_custom_antimatter(s) then
-                    local fn = get_custom_antimatter_fn(s, "trigger_effect", is_alt)
-                    if fn then
-                        ok, c, m = pcall(fn, s, args, is_alt)
-                    end
-                elseif HARDCODED[k] then
-                    local entry = is_alt and HARDCODED[k].alt or HARDCODED[k].normal
-                    if entry and entry.trigger_effect then
-                        ok, c, m = pcall(entry.trigger_effect, self, args)
-                    end
-                elseif s.trigger_effect then
-                    ok, c, m = pcall(s.trigger_effect, s, args)
-                end
-                if ok and args.context == "final_scoring_step" then
-                    args.chips = c or args.chips
-                    args.mult = m or args.mult
-                end
+            or (G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect and G.GAME.selected_back.effect.center.key == "b_cry_antimatter")
+        local _, triggers = get_active_lists(is_alt)
+        for i = 1, #triggers do
+            local item = triggers[i]
+            local ok, c, m
+            if item.pass_alt then
+                ok, c, m = pcall(item.fn, item.arg, args, is_alt)
+            elseif item.use_self then
+                ok, c, m = pcall(item.fn, self, args)
+            else
+                ok, c, m = pcall(item.fn, item.arg, args)
+            end
+            if ok and args.context == "final_scoring_step" then
+                args.chips = c or args.chips
+                args.mult = m or args.mult
             end
         end
         if args.context == "final_scoring_step" then
@@ -260,12 +291,13 @@ if SMODS.DrawStep then
         key = "cry_css_antimatter_sleeve_debuff",
         order = 40,
         func = function(card, layer)
+            local params = card.params
+            if not params then return end
+            local rsc = params.run_select_selection_choice
+            if not rsc or rsc[2] ~= "cry_css_antimatter_sleeves" then return end
             local choices = SMODS.RunSelect and SMODS.RunSelect.Setup and SMODS.RunSelect.Setup.choices
                 and SMODS.RunSelect.Setup.choices.cry_css_antimatter_sleeves
-            if Cryptid.safe_get(card, "params", "run_select_selection_choice", 2) == "cry_css_antimatter_sleeves"
-                and choices
-                and not choices[card.config.center_key]
-            then
+            if choices and not choices[card.config.center_key] then
                 card.children.back:draw_shader("debuff", nil, card.ARGS.send_to_shader, true)
             end
         end,

@@ -1003,7 +1003,11 @@ return {
         },
         alt = {
             calculate = function(self, context)
-                if Cryptid.safe_get(G, "jokers", "cards") then
+                if (context.card_added or context.setting_blind or context.end_of_round or context.buying_card or context.cry_creating_card
+                    or (G.jokers and G.jokers.cards and #G.jokers.cards ~= G.GAME.cry_css_last_spooky_count))
+                    and Cryptid.safe_get(G, "jokers", "cards")
+                then
+                    G.GAME.cry_css_last_spooky_count = #G.jokers.cards
                     for _, v in ipairs(G.jokers.cards) do
                         if Cryptid.safe_get(v, "config", "center", "rarity") == "cry_candy"
                             and not (v.edition and v.edition.negative)
