@@ -13,7 +13,7 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_ccd_sleeve", {
         return { key = key, vars = vars }
     end,
     cry_credits = {
-        code = { "pawPatoes" },
+        code = { "Ai Assisted" },
         idea = { "pawPatoes" },
     },
     apply = function(self)

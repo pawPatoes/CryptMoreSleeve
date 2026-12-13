@@ -9,7 +9,16 @@ if not CryptidXCardsleeves then -- if it works it works
     CryptidXCardsleeves = {}
 end
 CryptidXCardsleeves.is_alt_sleeve = function(sleeve, back)
-    return Cryptid.safe_get(G, "GAME", "selected_sleeve") == sleeve and Cryptid.safe_get(G, "GAME", "selected_back", "effect", "center", "key") == back
+    if Cryptid.safe_get(G, "GAME", "selected_sleeve") == "sleeve_cry_antimatter_sleeve"
+        and Cryptid.safe_get(G, "GAME", "selected_back", "effect", "center", "key") == "b_cry_antimatter" then
+        if sleeve == "sleeve_cry_antimatter_sleeve"
+            or not G.GAME.cry_css_antimatter_sleeves
+            or G.GAME.cry_css_antimatter_sleeves[sleeve] == true then
+            return true -- force it to return true, LIE TO MY OWN FUNCTION >:)
+        end
+    end
+    return Cryptid.safe_get(G, "GAME", "selected_sleeve") == sleeve
+        and Cryptid.safe_get(G, "GAME", "selected_back", "effect", "center", "key") == back
 end
 -- u find ts in all my mods
 local function load_items(dir)
