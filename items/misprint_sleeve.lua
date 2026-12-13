@@ -44,4 +44,8 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_misprint_sleeve", {
         end
     end,
     attributes = { "value_manip" },
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)

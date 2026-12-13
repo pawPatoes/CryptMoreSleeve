@@ -21,4 +21,8 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_legendary_sleeve", {
         end
     end,
     attributes = { "rarity", "joker", "generation", "chance" },
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)

@@ -66,27 +66,53 @@ return {
             sleeve_cry_conveyor_sleeve_alt = {
                 name = "Conveyor Sleeve",
                 text = {
-                    ""
+                    "Multiplies middle {C:attention}Joker{}",
+                    "values by {C:attention}#1#X{} at end of ante"
                 },
             },
+            sleeve_cry_critical_sleeve = {
+				name = "Critical Sleeve",
+				text = {
+					"After each hand played,",
+					"{C:green}#1# in #2#{} chance for {X:talisman_emult,C:white} ^2 {} Mult",
+					"{C:green}#1# in #3#{} chance for {X:talisman_emult,C:white} ^0.5 {} Mult",
+				},
+			},
             sleeve_cry_critical_sleeve_alt = {
                 name = "Critical Sleeve",
                 text = {
-                    ""
+                    "After each hand played,",
+					"{C:green}#1# in #2#{} chance for {X:talisman_echips,C:white} ^2 {} Chips",
+                    "{C:green}#1# in #3#{} chance for {X:talisman_echips,C:white} ^0.5 {} Chips",
                 },
             },
             sleeve_cry_encoded_sleeve_alt = {
                 name = "Encoded Sleeve",
                 text = {
-                    ""
+                    "Start run with",
+                    "{C:attention,T:v_cry_quantum_computing}Quantum Computing{} voucher"
                 },
             },
+            sleeve_cry_glowing_sleeve = {
+				name = "Glowing Sleeve",
+				text = {
+					"Multiply the values of",
+					"all Jokers by {X:dark_edition,C:white} X#2# {}",
+					"when Boss Blind is defeated",
+					"{X:cry_jolly,C:white,s:0.8} Jolly#1#Open#1#Winner#1#-#1#wawa#1#person", --peak loc_vars right here
+                    -- that peak loc_vars is so peak bro i wish i knew that bro
+				},
+			},
             sleeve_cry_glowing_sleeve_alt = {
-                name = "Glowing Sleeve",
-                text = {
-                    ""
-                },
-            },
+				name = "Glowing Sleeve",
+				text = {
+					"Multiply the values of",
+					"all Jokers by {X:dark_edition,C:white} X#2# {}",
+					"when Boss Blind is defeated",
+					"{X:cry_jolly,C:white,s:0.8} Jolly#1#Open#1#Winner#1#-#1#wawa#1#person", --peak loc_vars right here
+                    -- that peak loc_vars is so peak bro i wish i knew that bro
+				},
+			},
             sleeve_cry_legendary_sleeve_alt = {
                 name = "Legendary Sleeve",
                 text = {
@@ -98,13 +124,14 @@ return {
                 text = {
                     "Randomize almost every value",
                     "thats inside of {C:attention}G.GAME{}",
-                    "{C:inactive,s:0.8}(For non-coders: G.GAME holds #1# in current run)"
+                    "{C:inactive,s:0.8}(G.GAME holds #1# in current run)"
                 },
             },
             sleeve_cry_redeemed_sleeve_alt = {
                 name = "Redeemed Sleeve",
                 text = {
-                    ""
+                    "{C:attention}Vouchers{} restock",
+                    "every {C:attention}Round{}"
                 },
             },
             sleeve_cry_spooky_sleeve_alt = {
@@ -118,9 +145,15 @@ return {
                 text = {
                     "{C:cry_exotic}Gateway{} doesn't destroy",
                     "{C:red}Rare{} or higher rarity {C:attention}Jokers{}",
-                    "Increase chance of {C:cry_exotic}Gateway{}"
+                    "{C:cry_exotic}Gateway{} is {C:attention}2.5X{} more common"
                 },
             },
+        },
+    },
+    misc = {
+        dictionary = {
+            cry_critical_chip_ex = "Critical Chip Hit!",
+            cry_critical_miss_chip_ex = "Critical Chip Miss!"
         },
     },
 }

@@ -25,4 +25,8 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_very_fair_sleeve", {
         end
     end,
     attributes = { "hands", "discard", "voucher", "booster", "shop" },
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)

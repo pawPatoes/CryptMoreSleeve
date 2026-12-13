@@ -20,4 +20,8 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_bountiful_sleeve", {
             
         end
     end,
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)

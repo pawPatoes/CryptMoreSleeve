@@ -6,18 +6,22 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_ccd_sleeve", {
         if self.get_current_deck_key() == "b_cry_CCD" then
             key = self.key .. "_alt"
             vars = {}
-            self.config.voucher = "v_magic_trick"
         else
             key = self.key
             vars = {}
-            self.config.voucher = nil
         end
         return { key = key, vars = vars }
     end,
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
     apply = function(self)
         if self.get_current_deck_key() ~= "b_cry_CCD" then
+            self.config.voucher = nil
             return orig_apply(self)
         else
+            self.config.voucher = "v_magic_trick"
             CardSleeves.Sleeve.apply(self) -- thx for the funni apply function :DDDDD
             G.GAME.modifiers.cry_shop_ccd = true
         end
@@ -39,7 +43,6 @@ G.FUNCS.check_for_buy_space = function(card)
     end
     return orig_check_buy_space(card)
 end
-
 local orig_emplace = CardArea.emplace
 function CardArea:emplace(card, location, stay_flipped)
     if self == G.consumeables and card and card.cry_css_shop_ccd then

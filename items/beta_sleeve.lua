@@ -20,4 +20,8 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_beta_sleeve", {
         end
     end,
     attributes = { "joker_slot", "consumable_slot", "boss_blind" },
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)

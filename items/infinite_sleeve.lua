@@ -27,4 +27,8 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_infinite_sleeve", {
     end,
     -- trigger_effect = function(self, args) end, idk why cryptid does this
     attributes = { "hand_size", "play_limit", "discard_limit", "asc_power" },
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)

@@ -18,6 +18,10 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_wormhole_sleeve", {
         end
     end,
     attributes = { "rarity", "joker", "joker_slot", "edition" },
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)
 local orig_gateway = SMODS.Consumable.obj_table["c_cry_gateway"]
 local orig_get_weight = orig_gateway and orig_gateway.get_weight
@@ -70,11 +74,16 @@ SMODS.Consumable:take_ownership("c_cry_gateway", {
 		delay(0.6)
 	end,
     can_use = function(self, card)
-		-- sybau comment
-        local return_value = #Cryptid.advanced_find_joker(nil, nil, nil, { "eternal" }, true, "j") < G.jokers.config.card_limit
-        if CryptidXCardsleeves.is_alt_sleeve("sleeve_cry_wormhole_sleeve", "b_cry_wormhole") then
-            return_value = #G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit
+        -- there was a comment here i massacred
+        if #G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit then
+            return true
         end
-        return return_value
+        local is_alt = CryptidXCardsleeves.is_alt_sleeve("sleeve_cry_wormhole_sleeve", "b_cry_wormhole")
+        for _, v in pairs(G.jokers.cards) do
+            if not SMODS.is_eternal(v) and (not is_alt or v.config.center.rarity == 1 or v.config.center.rarity == 2) then
+                return true
+            end
+        end
+        return false
     end
 }, true)

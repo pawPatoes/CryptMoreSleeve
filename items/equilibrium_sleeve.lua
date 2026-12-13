@@ -33,6 +33,10 @@ CardSleeves.Sleeve:take_ownership("sleeve_cry_equilibrium_sleeve", {
             }
         end
     end,
+    cry_credits = {
+        code = { "pawPatoes" },
+        idea = { "pawPatoes" },
+    },
 }, false)
 local orig_get_prob_vars = SMODS.get_probability_vars
 function SMODS.get_probability_vars(...)

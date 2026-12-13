@@ -1,0 +1,20 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 1
+
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "if G.GAME.round_resets.blind_states.Small == 'Current' then"
+position = "before"
+payload = '''
+if G.GAME.modifiers.cry_voucher_restock_round and not G.GAME.blind.boss then
+    if not (G.GAME.current_round.cry_voucher_stickers and G.GAME.current_round.cry_voucher_stickers.pinned) then
+        G.GAME.current_round.voucher = SMODS.get_next_vouchers()
+        G.GAME.current_round.cry_voucher_stickers = Cryptid.next_voucher_stickers()
+        G.GAME.current_round.cry_voucher_edition = cry_get_next_voucher_edition()
+    end
+end
+'''
+match_indent = true
